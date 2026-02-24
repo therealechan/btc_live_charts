@@ -9,4 +9,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  server: {
+    proxy: {
+      '/api/coinbase': {
+        target: 'https://api.exchange.coinbase.com',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/coinbase/, ''),
+      },
+    },
+  },
 })
